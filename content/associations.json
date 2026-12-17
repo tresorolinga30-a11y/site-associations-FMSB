@@ -1,0 +1,77 @@
+{
+  "associations": [
+    {
+      "contact": "",
+      "domaine": "solidarite",
+      "sigle": "ADS",
+      "logo": "",
+      "nom": "Club 25",
+      "equipe": [
+        {
+          "nom": "Nom Prénom",
+          "poste": "Président(e)",
+          "mandat": "2026-2027",
+          "actuel": true,
+          "photo": ""
+        }
+      ],
+      "activites": [
+        {
+          "titre": "Collecte de sang",
+          "date": "2026-12-02",
+          "lieu": "Hall de la faculté",
+          "description": "Collecte ouverte à tous les étudiants.",
+          "image": ""
+        }
+      ],
+      "election": {
+        "statut": "aucune",
+        "date": "",
+        "lieu": "",
+        "formulaire": "",
+        "postes": []
+      },
+      "id": "Club de don de sang",
+      "description": "Organise des collectes de sang et sensibilise les étudiants au don."
+    },
+    {
+      "contact": "",
+      "domaine": "culturel",
+      "sigle": "CC",
+      "logo": "",
+      "nom": "MESALD",
+      "equipe": [
+        {
+          "nom": "Nom Prénom",
+          "poste": "Président(e)",
+          "mandat": "2026-2027",
+          "actuel": true,
+          "photo": ""
+        }
+      ],
+      "activites": [],
+      "election": {
+        "statut": "aucune",
+        "date": "",
+        "lieu": "",
+        "formulaire": "",
+        "postes": []
+      },
+      "id": "MESALD",
+      "description": "Soirées, concours et activités culturelles pour les étudiants."
+    },
+    {
+      "domaine": "pharmacie",
+      "election": {
+        "statut": "a_venir",
+        "date": "2026-12-17",
+        "postes": []
+      },
+      "id": "PH",
+      "nom": "PharmaClub",
+      "contact": "",
+      "activites": [],
+      "description": "Association des etudiants en filiere pharmacie"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+# Interface d'administration (Decap CMS)
+# 1) Test sur ton PC : garde "local_backend: true", lance "npx decap-server" dans le dossier du site, puis ouvre /admin avec Live Server.
+# 2) En ligne : remplace REPO par "ton-compte-github/ton-depot" et configure la connexion GitHub (voir README.md).
+local_backend: true
+backend:
+  name: github
+  repo: REPO
+  branch: main
+media_folder: img/uploads
+public_folder: img/uploads
+locale: fr
+collections:
+  - name: associations
+    label: Associations
+    files:
+      - name: data
+        label: Toutes les associations
+        file: content/associations.json
+        format: json
+        fields:
+          - label: Associations
+            name: associations
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - { label: "Identifiant (sans espace ni accent, ex : cep)", name: id, widget: string }
+              - { label: Nom, name: nom, widget: string }
+              - { label: Sigle, name: sigle, widget: string, required: false }
+              - { label: Domaine, name: domaine, widget: select, options: [{ label: Pharmacie, value: pharmacie }, { label: Buccodentaire, value: buccodentaire }, { label: "Médecine générale", value: medecine }, { label: Culturel, value: culturel }, { label: Solidarité, value: solidarite }, { label: Autre, value: autre }], default: autre }
+              - { label: Logo, name: logo, widget: image, required: false }
+              - { label: Description, name: description, widget: text }
+              - { label: "E-mail de contact", name: contact, widget: string, required: false }
+              - label: Activités
+                name: activites
+                widget: list
+                required: false
+                summary: "{{fields.titre}}"
+                fields:
+                  - { label: Titre, name: titre, widget: string }
+                  - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+                  - { label: Lieu, name: lieu, widget: string, required: false }
+                  - { label: Description, name: description, widget: text, required: false }
+                  - { label: Photo, name: image, widget: image, required: false }
+              - label: Équipe
+                name: equipe
+                widget: list
+                required: false
+                summary: "{{fields.nom}} ({{fields.poste}})"
+                fields:
+                  - { label: Nom, name: nom, widget: string }
+                  - { label: Poste, name: poste, widget: string }
+                  - { label: "Mandat (ex : 2026-2027)", name: mandat, widget: string, required: false }
+                  - { label: "Membre du bureau actuel", name: actuel, widget: boolean, default: true }
+                  - { label: Photo, name: photo, widget: image, required: false }
+              - label: Élection
+                name: election
+                widget: object
+                fields:
+                  - { label: Statut, name: statut, widget: select, options: [{ label: "À venir", value: a_venir }, { label: "Terminée", value: terminee }, { label: "Aucune prévue", value: aucune }], default: aucune }
+                  - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+                  - { label: Lieu, name: lieu, widget: string, required: false }
+                  - { label: "Lien du bulletin de vote (Google Form)", name: formulaire, widget: string, required: false }
+                  - label: "Postes à pourvoir (minimum 1 candidat par poste)"
+                    name: postes
+                    widget: list
+                    required: false
+                    summary: "{{fields.intitule}}"
+                    fields:
+                      - { label: "Intitulé du poste (ex : Censeur)", name: intitule, widget: string }
+                      - { label: "Élu(e) (si élection terminée)", name: elu, widget: string, required: false }
+                      - label: Candidats
+                        name: candidats
+                        widget: list
+                        min: 1
+                        fields:
+                          - { label: Nom, name: nom, widget: string }
